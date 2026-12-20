@@ -1,0 +1,480 @@
+
+/* =================================
+   GENERAL PAGE SETTINGS
+================================= */
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    background-color: #101B2B;
+    color: #E9DCC3;
+    font-family: Georgia, 'Times New Roman', serif;
+    min-height: 100vh;
+}
+
+
+/* =================================
+   OPENING SCREEN
+================================= */
+
+.opening-screen {
+    position: relative;
+    min-height: 100vh;
+
+    display: flex;
+    justify-content: center;
+    align-items: center;
+
+    text-align: center;
+    padding: 30px 20px;
+
+    overflow: hidden;
+}
+
+
+/* =================================
+   OPENING TEXT
+================================= */
+
+.opening-content {
+    position: relative;
+    z-index: 2;
+    max-width: 800px;
+}
+
+.opening-content h1 {
+    font-size: clamp(28px, 4vw, 48px);
+    font-weight: normal;
+    line-height: 1.5;
+}
+
+.subtitle {
+    font-size: 17px;
+    color: #C9B99D;
+
+    margin-top: 28px;
+    letter-spacing: 1px;
+}
+
+
+/* =================================
+   BEGIN BUTTON
+================================= */
+
+button {
+    margin-top: 45px;
+
+    padding: 14px 32px;
+
+    background-color: #D7C4A1;
+    color: #172235;
+
+    border: none;
+    border-radius: 5px;
+
+    font-size: 15px;
+    font-family: Georgia, 'Times New Roman', serif;
+
+    cursor: pointer;
+
+    transition: background-color 0.3s ease;
+}
+
+button:hover {
+    background-color: #E9DCC3;
+}
+
+
+/* =================================
+   FIREFLY BACKGROUND
+================================= */
+
+.fireflies {
+    position: absolute;
+    inset: 0;
+
+    pointer-events: none;
+    z-index: 1;
+}
+
+.fireflies span {
+    position: absolute;
+
+    width: 4px;
+    height: 4px;
+
+    background-color: #FFF8DC;
+    border-radius: 50%;
+
+    box-shadow:
+        0 0 5px 2px rgba(255, 248, 220, 0.35),
+        0 0 12px 3px rgba(255, 225, 160, 0.2);
+
+    animation: glow 4s ease-in-out infinite alternate;
+}
+
+
+/* Firefly positions */
+
+.fireflies span:nth-child(1) {
+    top: 15%;
+    left: 12%;
+}
+
+.fireflies span:nth-child(2) {
+    top: 28%;
+    left: 82%;
+}
+
+.fireflies span:nth-child(3) {
+    top: 72%;
+    left: 18%;
+}
+
+.fireflies span:nth-child(4) {
+    top: 83%;
+    left: 75%;
+}
+
+.fireflies span:nth-child(5) {
+    top: 12%;
+    left: 65%;
+}
+
+.fireflies span:nth-child(6) {
+    top: 58%;
+    left: 90%;
+}
+
+.fireflies span:nth-child(7) {
+    top: 90%;
+    left: 42%;
+}
+
+.fireflies span:nth-child(8) {
+    top: 42%;
+    left: 7%;
+}
+
+.fireflies span:nth-child(9) {
+    top: 20%;
+    left: 45%;
+}
+
+.fireflies span:nth-child(10) {
+    top: 65%;
+    left: 55%;
+}
+
+.fireflies span:nth-child(11) {
+    top: 38%;
+    left: 94%;
+}
+
+.fireflies span:nth-child(12) {
+    top: 78%;
+    left: 35%;
+}
+
+
+/* Gentle glowing animation */
+
+.fireflies span:nth-child(odd) {
+    animation-delay: 1.5s;
+}
+
+/* FIREFLY BACKGROUND */
+
+.fireflies {
+    position: absolute;
+    inset: 0;
+    overflow: hidden;
+    pointer-events: none;
+    z-index: 1;
+}
+
+.firefly {
+    position: absolute;
+    width: var(--size);
+    height: var(--size);
+    left: var(--x);
+    top: var(--y);
+
+    border-radius: 50%;
+    background: #fff8d9;
+
+    box-shadow:
+        0 0 5px 2px rgba(255, 248, 217, 0.65),
+        0 0 12px 4px rgba(255, 213, 130, 0.35);
+
+    opacity: 0;
+    animation:
+        drift var(--duration) ease-in-out infinite alternate,
+        flicker var(--flicker) ease-in-out infinite;
+    animation-delay: var(--delay), var(--delay);
+}
+
+@keyframes drift {
+    0% {
+        transform: translate(0, 0);
+    }
+    25% {
+        transform: translate(12px, -18px);
+    }
+    50% {
+        transform: translate(-10px, -32px);
+    }
+    75% {
+        transform: translate(18px, -12px);
+    }
+    100% {
+        transform: translate(-12px, 15px);
+    }
+}
+
+@keyframes flicker {
+    0%, 100% {
+        opacity: 0.15;
+    }
+    35% {
+        opacity: 0.9;
+    }
+    60% {
+        opacity: 0.35;
+    }
+    80% {
+        opacity: 0.75;
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .firefly {
+        animation: none;
+        opacity: 0.5;
+    }
+}
+
+
+/* =================================
+   MOBILE RESPONSIVENESS
+================================= */
+
+@media (max-width: 600px) {
+
+    .opening-screen {
+        padding: 25px 20px;
+    }
+
+    .opening-content h1 {
+        font-size: 29px;
+        line-height: 1.5;
+    }
+
+    .subtitle {
+        font-size: 15px;
+    }
+
+    button {
+        padding: 14px 28px;
+        font-size: 15px;
+    }
+}
+
+
+/* Respect reduced-motion preferences */
+
+@media (prefers-reduced-motion: reduce) {
+
+    .fireflies span {
+        animation: none;
+        opacity: 0.6;
+    }
+}
+
+
+.earphones-note {
+    margin-top: 24px;
+    color: #B9B6AE;
+    font-size: 14px;
+    line-height: 1.8;
+    font-style: italic;
+    letter-spacing: 0.4px;
+}
+
+@media (max-width: 600px) {
+    .earphones-note {
+        font-size: 13px;
+    }
+}
+
+
+/* =================================
+   SCREEN NAVIGATION
+================================= */
+
+.screen {
+    display: none;
+    min-height: 100vh;
+    width: 100%;
+}
+
+.screen.active {
+    display: flex;
+    animation: pageFade 0.6s ease;
+}
+
+@keyframes pageFade {
+    from {
+        opacity: 0;
+    }
+
+    to {
+        opacity: 1;
+    }
+}
+
+
+/* =================================
+   GIFT SELECTION SCREEN
+================================= */
+
+.gift-menu,
+.gift-page {
+    background-color: #101B2B;
+    color: #E9DCC3;
+
+    justify-content: center;
+    align-items: center;
+    text-align: center;
+
+    padding: 30px 20px;
+}
+
+.page-content {
+    width: 100%;
+    max-width: 750px;
+}
+
+.page-content h1 {
+    font-size: clamp(28px, 4vw, 42px);
+    font-weight: normal;
+    line-height: 1.5;
+}
+
+.gift-menu .subtitle {
+    margin-top: 12px;
+    font-size: 17px;
+}
+
+
+/* PERSONAL NOTES INSIDE THE GIFT PAGES */
+
+.gift-note {
+    max-width: 520px;
+    margin: 32px auto 30px;
+    color: #E9DCC3;
+    font-family: Georgia, 'Times New Roman', serif;
+    font-size: 16px;
+    line-height: 1.8;
+    text-align: center;
+    opacity: 0.9;
+}
+
+/* Gift buttons */
+
+.gift-buttons {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 18px;
+    margin-top: 55px;
+}
+
+.gift-buttons button {
+    width: 220px;
+    margin-top: 0;
+}
+
+
+/* Gift page back button */
+
+.back-button {
+    margin-top: 55px;
+    background: transparent;
+    color: #D7C4A1;
+    border: 1px solid #A99678;
+}
+
+.back-button:hover {
+    background-color: rgba(215, 196, 161, 0.12);
+}
+
+
+/* Mobile adjustments */
+
+@media (max-width: 600px) {
+
+    .page-content h1 {
+        font-size: 29px;
+    }
+
+    .gift-buttons {
+        margin-top: 40px;
+    }
+
+}
+
+.back-button {
+    display: block;
+    margin: 35px auto 0;
+    padding: 12px 28px;
+    background: transparent;
+    color: #D7C4A1;
+    border: 1px solid #A99678;
+    border-radius: 5px;
+    font-family: Georgia, 'Times New Roman', serif;
+    font-size: 14px;
+    cursor: pointer;
+}
+
+.back-button:hover {
+    background-color: rgba(215, 196, 161, 0.12);
+}
+
+.gift-video {
+    display: block;
+    width: 100%;
+    max-width: 650px;
+    margin: 35px auto 0;
+    border-radius: 8px;
+}
+
+.gift-image {
+    display: block;
+    width: 100%;
+    max-width: 550px;
+    height: auto;
+    margin: 35px auto 0;
+    border-radius: 5px;
+}
+
+
+.poem-document {
+    width: 100%;
+    max-width: 750px;
+    margin: 35px auto 0;
+    overflow: hidden;
+    border-radius: 5px;
+}
+
+.poem-document iframe {
+    display: block;
+    width: 100%;
+    min-height: 500px;
+    border: none;
+    background: #E9DCC3;
+}

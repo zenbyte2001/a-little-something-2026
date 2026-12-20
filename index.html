@@ -1,0 +1,326 @@
+
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>A Little Something</title>
+
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+
+    <main>
+
+        <!-- SCREEN 1: OPENING SCREEN -->
+        <section class="screen opening-screen active" id="opening">
+
+            <div class="opening-content">
+
+                <h1>
+                    Some things are better<br>
+                    discovered than explained.
+                </h1>
+
+                <p class="subtitle">
+                    Two little gifts for you.
+                </p>
+
+                <p class="earphones-note">
+                    Before you begin, could you put on your earphones, please? :)
+                </p>
+
+                <button data-go="gift-menu">
+                    Shall we begin?
+                </button>
+
+            </div>
+
+        </section>
+
+
+        <!-- SCREEN 2: GIFT SELECTION -->
+        <section class="screen gift-menu" id="gift-menu">
+
+            <div class="page-content">
+
+                <h1>
+                    A little something, for you :)
+                </h1>
+
+                <p class="subtitle">
+                    One to be seen, and one to be heard!
+                </p>
+
+                <div class="gift-buttons">
+
+                    <button data-go="gift-one">
+                        Gift # 1
+                    </button>
+
+                    <button data-go="gift-two">
+                        Gift # 2
+                    </button>
+
+                </div>
+
+                <button class="back-button" data-go="opening">
+                    ← Back
+                </button>
+
+            </div>
+
+        </section>
+
+
+        <!-- SCREEN 3: GIFT NUMBER 1 -->
+        <section class="screen gift-page" id="gift-one">
+
+            <div class="page-content">
+
+                <h1>
+                    Gift # 1
+                </h1>
+
+                <h2 class="subtitle">
+                    A little piece of art.
+                </h2>
+                
+                <p class="gift-note">
+                    A pencil, a little inspiration, and a familiar face :)<br>
+                    Here's how it came to life.
+                </p>
+                
+                <button data-go="gift-one-versions">
+                    Explore
+                </button>
+
+                <button class="back-button" data-go="gift-menu">
+                    ← Back
+                </button>
+
+            </div>
+
+        </section>
+
+
+        <!-- SCREEN 4: GIFT NUMBER 1 VERSION SELECTION -->
+        <section class="screen gift-page" id="gift-one-versions">
+
+            <div class="page-content">
+
+                <h1>
+                    A little piece of art.
+                </h1>
+
+                <p class="subtitle">
+                    Two ways to experience it.
+                </p>
+
+                <div class="gift-buttons">
+
+                    <button data-go="sketch-making">
+                        The making
+                    </button>
+
+                    <button data-go="finished-sketch">
+                        The finished piece
+                    </button>
+
+                </div>
+
+                <button class="back-button" data-go="gift-one">
+                    ← Back
+                </button>
+
+            </div>
+
+        </section>
+
+
+        <!-- SCREEN 5: THE MAKING - SKETCH VIDEO -->
+        <section class="screen gift-page" id="sketch-making">
+
+            <div class="page-content">
+
+                <h1>
+                    The making
+                </h1>
+
+                <video class="gift-video"
+                       controls
+                       playsinline
+                       preload="metadata">
+
+                    <source src="assets/sketch-making.mp4" type="video/mp4">
+
+                    Your browser does not support video playback.
+
+                </video>
+
+                <button class="back-button" data-go="gift-one-versions">
+                    ← Back
+                </button>
+
+            </div>
+
+        </section>
+
+
+        <!-- SCREEN 6: THE FINISHED PIECE - SKETCH IMAGE -->
+        <section class="screen gift-page" id="finished-sketch">
+
+            <div class="page-content">
+
+                <h1>
+                    The finished piece
+                </h1>
+
+                <img
+                    class="gift-image"
+                    src="assets/finished-sketch.jpg"
+                    alt="A pencil sketch"
+                >
+
+                <button class="back-button" data-go="gift-one-versions">
+                    ← Back
+                </button>
+
+            </div>
+
+        </section>
+
+
+        <!-- SCREEN 7: GIFT NUMBER 2 -->
+        <section class="screen gift-page" id="gift-two">
+
+            <div class="page-content">
+
+                <h1>
+                    Gift # 2
+                </h1>
+
+                <p class="subtitle">Some things are easier to write than to say.</p>
+
+                <p class="gift-note">
+                    First, my thoughts found their way into words,<br>and those words eventually found a place in my diary.
+                </p>
+
+                <p class="gift-note">
+                    And then, I thought, why not give them a voice, too?
+                </p>
+
+                <button data-go="gift-two-versions">
+                    Explore
+                </button>
+
+                <button class="back-button" data-go="gift-menu">
+                    ← Back
+                </button>
+
+            </div>
+
+        </section>
+
+
+        <!-- SCREEN 8: GIFT NUMBER 2 VERSION SELECTION -->
+        <section class="screen gift-page" id="gift-two-versions">
+
+            <div class="page-content">
+
+                <h1>
+                    A few words, from me to you.
+                </h1>
+
+                <p class="subtitle">
+                    Two ways to experience them.
+                </p>
+
+                <div class="gift-buttons">
+
+                    <button data-go="written-words">
+                        The written words
+                    </button>
+
+                    <button data-go="spoken-words">
+                        The spoken words
+                    </button>
+
+                </div>
+
+                <button class="back-button" data-go="gift-two">
+                    ← Back
+                </button>
+
+            </div>
+
+        </section>
+
+
+        <!-- SCREEN 9: THE WRITTEN WORDS - HANDWRITTEN POEM -->
+        <section class="screen gift-page" id="written-words">
+
+            <div class="page-content">
+
+                <h1>
+                    The written words
+                </h1>
+
+                <iframe
+                    src="assets/handwritten-poem.pdf"
+                    title="Handwritten poem"
+                    width="100%"
+                    height="600"
+                    style="border: none; margin-top: 30px;"
+                >
+                </iframe>
+
+                <button class="back-button" data-go="gift-two-versions">
+                    ← Back
+                </button>
+
+            </div>
+
+        </section>
+
+
+        <!-- SCREEN 10: THE SPOKEN WORDS - POEM RECITATION -->
+        <section class="screen gift-page" id="spoken-words">
+
+            <div class="page-content">
+
+                <h1>
+                    The spoken words
+                </h1>
+
+                <video class="gift-video"
+                       controls
+                       playsinline
+                       preload="metadata">
+
+                    <source src="assets/poem-recitation.mp4" type="video/mp4">
+
+                    Your browser does not support video playback.
+
+                </video>
+
+                <button class="back-button" data-go="gift-two-versions">
+                    ← Back
+                </button>
+
+            </div>
+
+        </section>
+
+    </main>
+
+
+    <!-- JAVASCRIPT -->
+    <script src="script.js"></script>
+
+</body>
+
+</html>
